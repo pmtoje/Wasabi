@@ -8,7 +8,7 @@ for (const line of readFileSync(envFile, 'utf8').split('\n')) {
   if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^'(.*)'$/, '$1');
 }
 process.env.APP_ENV = 'test';
-process.env.DATABASE_URL = process.env.TEST_DATABASE_URL ?? 'postgresql://credit-desk:wasabipay_local_dev@localhost:5432/wasabipaypay_test';
+process.env.DATABASE_URL = process.env.TEST_DATABASE_URL ?? 'postgresql://wasabipay:wasabipay_local_dev@localhost:5432/wasabipay_test';
 process.env.SANDBOX_ASYNC_DELAY_MS = '0';
 process.env.RATE_LIMIT_MULTIPLIER = '50'; // many journeys from one test IP
 process.env.STORAGE_DIR = resolve(__dirname, '../../../storage-test');

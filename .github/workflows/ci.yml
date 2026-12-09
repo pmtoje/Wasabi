@@ -23,10 +23,10 @@ jobs:
     services:
       postgres:
         image: postgres:16
-        env: { POSTGRES_USER: creditDesk, POSTGRES_PASSWORD: wasabipay_local_dev, POSTGRES_DB: creditDesk }
+        env: { POSTGRES_USER: wasabipay, POSTGRES_PASSWORD: wasabipay_local_dev, POSTGRES_DB: wasabipay }
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U creditDesk" --health-interval 5s --health-retries 20
+          --health-cmd "pg_isready -U wasabipay" --health-interval 5s --health-retries 20
       redis:
         image: redis:7
         ports: ['6379:6379']
@@ -49,7 +49,7 @@ jobs:
       - name: Unit tests (business rules, security, integrations)
         run: pnpm --filter @wasabipay/business-rules --filter @wasabipay/security --filter @wasabipay/integrations test
       - name: Apply migrations
-        run: cd packages/database && DATABASE_URL=postgresql://credit-desk:wasabipay_local_dev@localhost:5432/wasabipay npx prisma migrate deploy
+        run: cd packages/database && DATABASE_URL=postgresql://wasabipay:wasabipay_local_dev@localhost:5432/wasabipay npx prisma migrate deploy
       - name: API build and integration / end-to-end tests
         run: pnpm --filter @wasabipay/api build && pnpm --filter @wasabipay/api test
       - name: Dependency audit (report only; triage in SECURITY.md)
@@ -76,10 +76,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build API image
-        run: docker build -f infrastructure/docker/api.Dockerfile -t credit-desk-api:ci .
+        run: docker build -f infrastructure/docker/api.Dockerfile -t wasabipay-api:ci .
       - name: Container scan (report only)
         uses: aquasecurity/trivy-action@0.28.0
         with:
-          image-ref: credit-desk-api:ci
+          image-ref: wasabipay-api:ci
           severity: CRITICAL,HIGH
           exit-code: '0'

@@ -160,7 +160,7 @@ export class CallbacksController {
   ) {}
 
   /** Authenticated (HMAC-SHA256 over the raw body) status events from the Credit Desk workflow. */
-  @Post('creditDesk')
+  @Post('credit-desk')
   @HttpCode(200)
   @Public()
   creditDeskEvent(@Req() req: AuthedRequest) {

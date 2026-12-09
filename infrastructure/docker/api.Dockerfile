@@ -1,5 +1,5 @@
 # WasabiPay — API and worker image (same image, different command).
-# Build: docker build -f infrastructure/docker/api.Dockerfile -t credit-desk-api .
+# Build: docker build -f infrastructure/docker/api.Dockerfile -t wasabipay-api .
 FROM node:22-bookworm-slim AS build
 RUN corepack enable && apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /repo
@@ -11,11 +11,11 @@ RUN pnpm install --frozen-lockfile \
 
 FROM node:22-bookworm-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates tini && rm -rf /var/lib/apt/lists/* \
- && groupadd -r creditDesk && useradd -r -g creditDesk -d /app creditDesk
+ && groupadd -r wasabipay && useradd -r -g wasabipay -d /app wasabipay
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=build --chown=creditDesk:creditDesk /repo /app
-USER creditDesk
+COPY --from=build --chown=wasabipay:wasabipay /repo /app
+USER wasabipay
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD node -e "fetch('http://127.0.0.1:4000/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 ENTRYPOINT ["/usr/bin/tini", "--"]

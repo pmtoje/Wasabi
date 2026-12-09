@@ -1658,7 +1658,7 @@ CREATE INDEX "operational_exceptions_status_category_idx" ON "operational_except
 CREATE INDEX "operational_exceptions_applicationId_idx" ON "operational_exceptions"("applicationId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "sim_credit_desk_cases_credit_deskReference_key" ON "sim_credit_desk_cases"("creditDeskReference");
+CREATE UNIQUE INDEX "sim_credit_desk_cases_creditDeskReference_key" ON "sim_credit_desk_cases"("creditDeskReference");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "sim_credit_desk_cases_applicationRef_key" ON "sim_credit_desk_cases"("applicationRef");

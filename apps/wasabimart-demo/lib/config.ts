@@ -6,7 +6,7 @@ export const config = {
   wasabipaySecretKey: process.env.WASABIPAY_SECRET_KEY ?? '',
   wasabipayWebhookSecret: process.env.WASABIPAY_WEBHOOK_SECRET ?? '',
   wasabimartUrl: (process.env.WASABIMART_URL ?? 'http://localhost:3005').replace(/\/$/, ''),
-  databaseUrl: process.env.WASABIMART_DATABASE_URL ?? 'postgresql://wasabipay:wasabipay_local_dev@localhost:5432/wasabipaymart',
+  databaseUrl: process.env.WASABIMART_DATABASE_URL ?? 'postgresql://wasabipay:wasabipay_local_dev@localhost:5432/wasabimart',
   /**
    * Set to `wasabimart` when the demo store shares the WasabiPay Supabase project.
    * The schema must exist and be writable by the database role; the app refuses to

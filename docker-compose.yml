@@ -6,15 +6,15 @@ name: wasabipay
 x-api-env: &api-env
   env_file: .env
   environment:
-    DATABASE_URL: postgresql://credit-desk:wasabipay_local_dev@postgres:5432/wasabipay
+    DATABASE_URL: postgresql://wasabipay:wasabipay_local_dev@postgres:5432/wasabipay
     REDIS_URL: redis://redis:6379
     STORAGE_DIR: /data/storage
 services:
   postgres:
     image: postgres:16
-    environment: { POSTGRES_USER: creditDesk, POSTGRES_PASSWORD: wasabipay_local_dev, POSTGRES_DB: creditDesk }
+    environment: { POSTGRES_USER: wasabipay, POSTGRES_PASSWORD: wasabipay_local_dev, POSTGRES_DB: wasabipay }
     volumes: [pgdata:/var/lib/postgresql/data, ./infrastructure/docker/init-wasabimart.sql:/docker-entrypoint-initdb.d/10-wasabimart.sql:ro]
-    healthcheck: { test: ["CMD-SHELL", "pg_isready -U creditDesk"], interval: 5s, retries: 20 }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U wasabipay"], interval: 5s, retries: 20 }
   redis:
     image: redis:7
     healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20 }
@@ -54,6 +54,6 @@ services:
   wasabimart-demo:
     build: { context: ., dockerfile: infrastructure/docker/web.Dockerfile, args: { APP: wasabimart-demo } }
     env_file: [apps/wasabimart-demo/.env.local]
-    environment: { WASABIPAY_API_URL: http://api:4000, WASABIMART_DATABASE_URL: postgresql://credit-desk:wasabipay_local_dev@postgres:5432/wasabipaymart, PORT: "3005" }
+    environment: { WASABIPAY_API_URL: http://api:4000, WASABIMART_DATABASE_URL: postgresql://wasabipay:wasabipay_local_dev@postgres:5432/wasabimart, PORT: "3005" }
     ports: ["3005:3005"]
 volumes: { pgdata: {}, storage: {} }

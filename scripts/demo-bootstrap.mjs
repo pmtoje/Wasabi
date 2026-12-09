@@ -31,7 +31,7 @@ const WASABIMART = (process.env.WASABIMART_URL ?? env.WASABIMART_URL ?? 'http://
 const WASABIMART_DB =
   process.env.WASABIMART_DATABASE_URL ??
   env.WASABIMART_DATABASE_URL ??
-  (env.DATABASE_URL ? env.DATABASE_URL.replace(/\/[^/]+$/, '/wasabimart') : 'postgresql://credit-desk:wasabipay_local_dev@localhost:5432/wasabipaymart');
+  (env.DATABASE_URL ? env.DATABASE_URL.replace(/\/[^/]+$/, '/wasabimart') : 'postgresql://wasabipay:wasabipay_local_dev@localhost:5432/wasabimart');
 const WASABIMART_DB_SCHEMA = (process.env.WASABIMART_DB_SCHEMA ?? env.WASABIMART_DB_SCHEMA ?? '').trim();
 if (!process.env.WASABIMART_DATABASE_URL && !env.WASABIMART_DATABASE_URL && /supabase/i.test(env.DATABASE_URL ?? '')) {
   console.warn(
@@ -217,7 +217,7 @@ async function main() {
     name: 'WasabiMart storefront server',
     scopes: ['checkout:write', 'checkout:read', 'applications:read', 'orders:read', 'orders:write', 'settlements:read', 'webhooks:read', 'webhooks:write'],
   });
-  const hook = await partner.req('POST', '/api/partner-portal/webhooks', { url: `${WASABIMART}/api/credit-desk/webhooks`, description: 'WasabiMart order updates', events: [] });
+  const hook = await partner.req('POST', '/api/partner-portal/webhooks', { url: `${WASABIMART}/api/wasabipay/webhooks`, description: 'WasabiMart order updates', events: [] });
   console.log('4. Sandbox secret key created and webhook endpoint configured.');
 
   writeFileSync(

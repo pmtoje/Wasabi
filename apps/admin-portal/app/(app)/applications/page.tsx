@@ -129,7 +129,7 @@ function Applications() {
                   { key: 'purchase', header: 'Purchase', align: 'right', sortValue: (r) => r.purchase_amount, cell: (r) => formatNaira(r.purchase_amount) },
                   { key: 'financing', header: 'Financing', align: 'right', sortValue: (r) => r.financing_amount ?? -1, cell: (r) => (r.financing_amount ? formatNaira(r.financing_amount) : <span className="text-subtle">—</span>) },
                   { key: 'profile', header: 'Profile', cell: (r) => (r.income_profile ? <Badge>{humanize(r.income_profile)}</Badge> : <span className="text-subtle">—</span>) },
-                  { key: 'creditDesk', header: 'WasabiPay ref', cell: (r) => (r.credit_desk_reference ? <Mono>{r.credit_desk_reference}</Mono> : <span className="text-subtle">—</span>) },
+                  { key: 'creditDesk', header: 'Credit Desk ref', cell: (r) => (r.credit_desk_reference ? <Mono>{r.credit_desk_reference}</Mono> : <span className="text-subtle">—</span>) },
                   { key: 'created', header: 'Created', sortValue: (r) => r.created_at, cell: (r) => <span className="whitespace-nowrap text-muted">{formatDateTime(r.created_at)}</span> },
                 ]}
               />

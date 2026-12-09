@@ -36,7 +36,7 @@ function Application() {
     ...(a.sensitive_access ? [{ id: 'credit', label: 'Credit & affordability' }] : []),
     { id: 'statements', label: 'Statements', count: a.statement_connections.length },
     { id: 'offers', label: 'Offers', count: a.offers.length },
-    { id: 'creditDesk', label: 'CREDIT_DESK' },
+    { id: 'creditDesk', label: 'Credit Desk' },
     { id: 'conditions', label: 'Conditions & documents' },
     { id: 'operations', label: 'Operations' },
     { id: 'payments', label: 'Payments', count: a.payments.length },
