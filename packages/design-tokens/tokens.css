@@ -1,0 +1,67 @@
+/*
+ * WasabiPay design tokens.
+ *
+ * Brand: wasabi green on near-black ink and warm white. Values below meet WCAG AA:
+ * --color-brand on white is 5.1:1 (UI, large text); --color-brand-strong is 7.5:1 (body text).
+ * Swap for the final WasabiPay brand book values when available (see DECISIONS.md D-004).
+ */
+:root {
+  --color-bg: 250 249 246;          /* warm white canvas */
+  --color-surface: 255 255 255;
+  --color-surface-2: 245 243 238;
+  --color-border: 228 224 214;
+  --color-border-strong: 200 194 180;
+  --color-text: 17 17 17;
+  --color-text-muted: 92 88 80;
+  --color-text-subtle: 130 125 115;
+  --color-ink: 12 12 13;            /* brand black */
+  --color-ink-contrast: 255 255 255;
+  --color-brand: 58 125 30;          /* wasabi green #3A7D1E (AA on white for UI / large text) */
+  --color-brand-strong: 44 96 22;    /* #2C6016, AA for body text on white */
+  --color-brand-soft: 234 244 225;   /* #EAF4E1 */
+  --color-focus: 58 125 30;
+  --color-success: 22 120 72;
+  --color-success-soft: 225 243 233;
+  --color-warning: 161 98 7;
+  --color-warning-soft: 254 243 220;
+  --color-danger: 185 28 28;
+  --color-danger-soft: 253 230 230;
+  --color-info: 30 80 160;
+  --color-info-soft: 228 236 250;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.06);
+}
+
+.dark {
+  --color-bg: 11 11 12;
+  --color-surface: 22 22 24;
+  --color-surface-2: 30 30 33;
+  --color-border: 48 47 50;
+  --color-border-strong: 72 70 74;
+  --color-text: 240 238 233;
+  --color-text-muted: 178 173 163;
+  --color-text-subtle: 140 135 126;
+  --color-ink: 240 238 233;
+  --color-ink-contrast: 12 12 13;
+  --color-brand: 134 199 84;
+  --color-brand-strong: 156 214 110;
+  --color-brand-soft: 28 44 18;
+  --color-focus: 134 199 84;
+  --color-success: 74 196 132;
+  --color-success-soft: 20 52 36;
+  --color-warning: 234 170 60;
+  --color-warning-soft: 58 42 14;
+  --color-danger: 248 113 113;
+  --color-danger-soft: 64 22 22;
+  --color-info: 126 168 240;
+  --color-info-soft: 22 36 64;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

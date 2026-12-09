@@ -1,0 +1,43 @@
+{
+  "name": "wasabipay",
+  "private": true,
+  "description": "WasabiPay \u2014 embedded BNPL and credit gateway (sandbox build)",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "build:packages": "turbo run build --filter=./packages/*",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:unit": "turbo run test --filter=./packages/*",
+    "test:api": "pnpm --filter @wasabipay/api test",
+    "test:e2e": "pnpm --filter @wasabipay/e2e test",
+    "db:generate": "pnpm --filter @wasabipay/database prisma:generate",
+    "db:migrate": "pnpm --filter @wasabipay/database migrate:deploy",
+    "db:seed": "pnpm --filter @wasabipay/database seed",
+    "db:reset": "pnpm --filter @wasabipay/database reset",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "turbo": "2.5.8",
+    "typescript": "5.9.3",
+    "prettier": "3.6.2",
+    "@types/node": "22.18.12"
+  },
+  "pnpm": {
+    "overrides": {
+      "sharp": "0.35.5",
+      "effect": "3.22.1",
+      "deepmerge-ts": "8.0.0",
+      "multer": "2.5.0",
+      "path-to-regexp@8": "8.4.0",
+      "file-type": "21.3.2",
+      "postcss": "8.5.33"
+    }
+  }
+}
