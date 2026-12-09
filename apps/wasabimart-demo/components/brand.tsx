@@ -10,7 +10,7 @@ export function WasabiMartLogo({ className }: { className?: string }) {
         <path d="M12.5 12V10a3.5 3.5 0 0 1 7 0v2" fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-mall-contrast" />
       </svg>
       <span className="text-[19px] font-semibold tracking-tight text-fg">
-        Alt<span className="text-mall">Mall</span>
+        Wasabi<span className="text-mall">Mart</span>
       </span>
     </span>
   );

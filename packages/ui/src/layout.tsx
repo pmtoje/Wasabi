@@ -21,7 +21,7 @@ export function Logo({ product, compact, className }: { product?: string; compac
             <span className="text-brand-strong">Wasabi</span>Pay
             {product && <span className="ml-1.5 font-normal text-muted">{product}</span>}
           </span>
-          <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-subtle">WasabiPay</span>
+          <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-subtle">Buy Now Pay Later</span>
         </span>
       )}
     </span>
