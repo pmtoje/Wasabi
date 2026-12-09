@@ -230,7 +230,7 @@ function OfferReview({ onChange }: { onChange: () => void }) {
         <dl className="divide-y divide-border px-4">
           <Row label="Item price" value={formatNaira(offer.purchase_amount)} />
           {offer.contribution > 0 && <Row label={`Your equity (paid to ${summary.partner.name})`} value={formatNaira(offer.contribution)} />}
-          <Row label="Amount financed (WasabiPay’s cost)" value={formatNaira(offer.financing_amount)} />
+          <Row label="Amount financed" value={formatNaira(offer.financing_amount)} />
           <Row label={`Interest (${pct(offer.annual_interest_rate_percent)} p.a. × ${offer.tenor_months} months = ${pct(offer.interest_percent_total)})`} value={formatNaira(offer.interest)} />
           {offer.fees > 0 && <Row label="Fees" value={formatNaira(offer.fees)} />}
           <Row label="Total repayable (total you repay)" value={formatNaira(offer.total_repayable)} strong />

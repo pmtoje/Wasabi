@@ -89,7 +89,7 @@ export class CreditDeskService {
       affordability: afford ? { income_basis: afford.incomeProfile, repayment_ceiling: afford.incomeProfile === 'BUSINESS_OWNER' ? 'TOTAL_OBLIGATIONS_MAX_10PCT_OF_MONTHLY_TURNOVER' : 'TOTAL_OBLIGATIONS_MAX_33_3PCT_OF_MONTHLY_SALARY', recognised_income_kobo: s(afford.recognisedMonthlyIncomeKobo), existing_obligations_kobo: s(afford.existingMonthlyObligationsKobo), capacity_kobo: s(afford.capacityKobo), max_eligible_kobo: s(afford.maxEligibleKobo), remaining_exposure_kobo: s(afford.remainingExposureKobo) } : null,
       financing: {
         purchase_amount_kobo: s(offer.purchaseAmountKobo),
-        // Equity is paid by the customer to the merchant; only the remainder is financed and marked up.
+        // Equity is paid by the customer to the merchant; only the remainder is financed and charged interest.
         customer_equity_kobo: s(offer.contributionKobo),
         requested_amount_kobo: s(offer.financingAmountKobo),
         eligible_amount_kobo: s(app.eligibleAmountKobo),

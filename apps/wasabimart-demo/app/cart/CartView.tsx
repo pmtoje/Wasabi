@@ -76,7 +76,7 @@ export function CartView({ cancelledOrder }: { cancelledOrder: string | null }) 
       {cancelledNotice}
       {cart.vendors.length > 1 && (
         <Alert tone="warning" title="Items from more than one vendor" className="mt-6">
-          WasabiPay requires a single vendor per order, because WasabiPay buys the goods from that vendor on your behalf. You can still pay by card or bank transfer, or keep one vendor’s items and order the rest separately.
+          WasabiPay requires a single vendor per order, because WasabiPay pays that vendor on your behalf. You can still pay by card or bank transfer, or keep one vendor’s items and order the rest separately.
           <div className="mt-3 flex flex-wrap gap-2">
             {byVendor.map(({ vendor, lines }) => (
               <button
